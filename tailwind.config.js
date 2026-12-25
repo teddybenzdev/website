@@ -2,6 +2,7 @@
 export default {
   content: [
     "./index.html",
+    "./agents.html",
     "./404.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
@@ -9,7 +10,7 @@ export default {
     extend: {
       colors: {
         primary: '#2E4036',
-        accent: '#CC5833',
+        accent: '#B54A28',
         background: '#F2F0E9',
         dark: '#1A1A1A'
       },

@@ -1,28 +1,21 @@
-import React, { useLayoutEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Socials from './components/Socials';
-import Features from './components/Features';
-import Newsletter from './components/Newsletter';
+import BuyBox from './components/BuyBox';
+import HowIDecide from './components/HowIDecide';
+import Builders from './components/Builders';
 import Footer from './components/Footer';
 
-gsap.registerPlugin(ScrollTrigger);
-
 function App() {
-  useLayoutEffect(() => {
-    // Global ScrollTrigger setup if needed
-    const ctx = gsap.context(() => {});
-    return () => ctx.revert();
-  }, []);
-
   return (
     <div className="min-h-screen bg-background text-dark relative">
       <Navbar />
-      <Hero />
-      <Features />
-      <Newsletter />
+      <main>
+        <Hero />
+        <BuyBox />
+        <HowIDecide />
+        <Builders />
+      </main>
       <Footer />
     </div>
   );
