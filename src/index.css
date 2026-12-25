@@ -34,3 +34,19 @@ a {
 a:hover {
   transform: translateY(-1px);
 }
+
+/* Two-tone ring, so keyboard focus shows on both light and dark sections */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1A1A1A;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #F2F0E9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

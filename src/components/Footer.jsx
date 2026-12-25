@@ -1,50 +1,42 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { MARKET_STACK_URL, PHONE_HREF, PHONE_LABEL, SELL_URL } from '../links';
+
+const socials = [
+  ['Instagram', 'https://teddybe.nz/instagram'],
+  ['LinkedIn', 'https://teddybe.nz/linkedin'],
+  ['X', 'https://teddybe.nz/x']
+];
 
 export default function Footer() {
   return (
-    <div className="relative w-full overflow-hidden">
-      <footer className="bg-dark text-background rounded-t-[4rem] px-6 py-20 md:py-24 relative overflow-hidden">
-        
-        <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center justify-center text-center gap-12">
-        <div className="flex flex-col items-center">
-          <h2 className="font-sans font-bold text-3xl mb-2">Teddy Benz</h2>
-          <p className="font-drama italic text-xl opacity-70">
-            Buying land. Building the AI that vets it.
-          </p>
-          
-          <div className="mt-8 flex items-center gap-3">
-            <div className="relative flex h-3 w-3 items-center justify-center">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-60"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]"></span>
-            </div>
-            <span className="font-data text-xs uppercase tracking-widest text-[#10b981]">System Operational</span>
-          </div>
-
-          <a
-            href="https://marketstack.ai/audit"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex items-center justify-center relative overflow-hidden group bg-accent text-background px-6 py-3 rounded-full font-sans font-bold text-sm tracking-wide hover:scale-[1.03] transition-transform duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] shadow-lg hover:shadow-accent/40"
-          >
-            <span className="absolute inset-0 w-full h-full -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] bg-primary/95 pointer-events-none rounded-full"></span>
-            <span className="relative z-10 flex items-center gap-2">
-              Get AI Audit <ArrowUpRight size={16} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
-            </span>
-          </a>
+    <footer className="bg-dark text-background rounded-t-[4rem] px-6 py-16 md:py-20">
+      <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-8 font-sans">
+        <div>
+          <p className="font-bold text-3xl mb-2">Teddy Benz</p>
+          <p className="font-drama italic text-xl text-background/80">Buying land. Putting homes on it.</p>
         </div>
 
-      </div>
+        <p className="text-base text-background/80 max-w-xl leading-relaxed">
+          Lots of America is my land company.{' '}
+          <a href={SELL_URL} className="underline underline-offset-4 text-background">Tell us about your land</a> or call{' '}
+          <a href={PHONE_HREF} className="underline underline-offset-4 text-background whitespace-nowrap">{PHONE_LABEL}</a>.
+        </p>
 
-      <div className="max-w-4xl mx-auto relative z-10 mt-16 pt-8 border-t border-background/10 flex flex-col items-center justify-center gap-4 font-sans text-xs opacity-40">
-        <p>&copy; {new Date().getFullYear()} Teddy Benz. All rights reserved.</p>
-        <div className="flex gap-6">
-          <a href="#" className="hover:text-background transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-background transition-colors">Terms of Service</a>
-        </div>
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
+          {socials.map(([name, href]) => (
+            <li key={name}>
+              <a href={href} className="inline-block py-2 underline-offset-4 hover:underline">{name}</a>
+            </li>
+          ))}
+        </ul>
+
+        <p className="text-sm text-background/70">
+          Need a website instead?{' '}
+          <a href={MARKET_STACK_URL} className="underline underline-offset-4">That&rsquo;s my other company, Market Stack.</a>
+        </p>
+
+        <p className="text-sm text-background/70">&copy; {new Date().getFullYear()} Teddy Benz</p>
       </div>
-      
-      </footer>
-    </div>
+    </footer>
   );
 }
